@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shopigami: pagina de prezentare (ciornă)</title>
+<title>Shopigami: un link, împăturit într-un magazin</title>
 <meta name="claude:search" content="Ciorna paginii de prezentare pentru Shopigami, o aplicație Shopify care face un magazin și reclame dintr-un produs AliExpress, cu același mesaj pe pagină și în reclamă. Are pașii, cele trei promisiuni, prețurile Gratuit, Start și Pro, ce nu face aplicația și întrebări frecvente. Fond alb, butoane verde închis și o imagine cu o foaie care se împăturește într-un magazin.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -22,6 +22,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-h
 .logo{color:var(--hot);letter-spacing:-.5px}.logo svg{flex:none}
 nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap;font-size:15px}nav ul a{text-decoration:none;color:var(--mute)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 26px;border-radius:14px;font-weight:700;text-decoration:none;border:2px solid var(--hot);background:var(--hot);color:var(--hot-ink)}
+.navcta{display:flex;gap:10px;flex-wrap:wrap}.navcta .btn{min-height:46px;padding:8px 18px}
 .btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 .hero{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
@@ -68,11 +69,10 @@ footer{padding:28px 0;font-size:14px;color:var(--mute)}footer .wrap{display:flex
 </style>
 </head>
 <body>
-<p class="draft">Ciornă de pagină pentru aprobare. Butoanele de instalare se activează după aprobarea în Shopify App Store.</p>
 <header class="wrap"><nav aria-label="Principal">
   <a class="logo" href="#"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect x="10" y="10" width="44" height="44" rx="12" fill="none" stroke="#0E3B2E" stroke-width="4.5"/><polygon points="36,10 54,28 36,28" fill="#B6F09C" stroke="#0E3B2E" stroke-width="4.5" stroke-linejoin="round"/></svg>shopigami</a>
   <ul><li><a href="#cum">Cum merge</a></li><li><a href="#preturi">Prețuri</a></li><li><a href="#intrebari">Întrebări</a></li></ul>
-  <a class="btn alt" href="#preturi">Vezi prețurile</a>
+  <div class="navcta"><a class="btn alt" href="app/">Intră în cont</a> <a class="btn" href="app/">Încearcă gratuit</a></div>
 </nav></header>
 
 <main>
@@ -80,8 +80,8 @@ footer{padding:28px 0;font-size:14px;color:var(--mute)}footer .wrap{display:flex
   <div>
     <h1 id="h1">Același mesaj în reclamă și pe pagină. Din linkul produsului.</h1>
     <p class="lead">Pui linkul AliExpress, alegi cui vinzi, iar Shopigami face magazinul și reclamele din același unghi de vânzare. Vezi exact ce se publică, înainte să publici.</p>
-    <a class="btn" href="#preturi">Încearcă gratuit</a> <a class="btn alt" href="#cum">Vezi cum merge</a>
-    <small>Fără card. Planul Gratuit face un magazin complet și un set de reclame, doar fără publicare.</small>
+    <a class="btn" href="app/">Încearcă gratuit</a> <a class="btn alt" href="#cum">Vezi cum merge</a>
+    <small>Doar cu emailul, fără card. Planul Gratuit face un magazin complet și un set de reclame, doar fără publicare.</small>
   </div>
   <div class="scene" role="img" aria-label="Ilustrație: același titlu pe pagina de produs dintr-un telefon și pe o reclamă verticală">
     <span class="tag">Același unghi, în ambele locuri</span>
@@ -158,7 +158,7 @@ footer{padding:28px 0;font-size:14px;color:var(--mute)}footer .wrap{display:flex
 <section class="final" aria-labelledby="h-fin"><div class="wrap">
   <h2 id="h-fin">Fă primul magazin din linkul tău</h2>
   <p>Gratuit, fără card. Publici când ești gata.</p>
-  <a class="btn" href="#preturi">Încearcă gratuit</a>
+  <a class="btn" href="app/">Încearcă gratuit</a>
 </div></section>
 </main>
 
@@ -167,7 +167,7 @@ footer{padding:28px 0;font-size:14px;color:var(--mute)}footer .wrap{display:flex
 <script>
 {
   const plans = [
-    { name: "Gratuit", m: 0, y: 0, items: ["1 produs, cu magazinul complet", "1 set complet de reclame (15 imagini)", "Previzualizare pe telefon și calculator", "Fără publicare în Shopify"], cta: "Începe gratuit" },
+    { name: "Gratuit", m: 0, y: 0, items: ["1 produs, cu magazinul complet", "1 set complet de reclame (15 imagini)", "Previzualizare pe telefon și calculator", "Fără publicare în Shopify"], cta: "Începe gratuit", href: "app/" },
     { name: "Start", m: 29, y: 290, items: ["3 produse noi pe lună", "75 de imagini pe lună (5 seturi de reclame)", "Publicare în Shopify, ca ciornă", "Textele în română și engleză"], cta: "Alege Start", top: true },
     { name: "Pro", m: 59, y: 590, items: ["15 produse noi pe lună", "240 de imagini pe lună (16 seturi de reclame)", "Până la 3 magazine", "Tot ce are Start"], cta: "Alege Pro" },
   ];
@@ -177,7 +177,7 @@ footer{padding:28px 0;font-size:14px;color:var(--mute)}footer .wrap{display:flex
     el.innerHTML = plans.map((p) => `<div class="plan${p.top ? " top" : ""}"><h3>${p.name}</h3>
       <div class="p">${yearly ? p.y : p.m} $ <small>${p.m === 0 ? "pentru totdeauna" : yearly ? "pe an" : "pe lună"}</small></div>
       <ul>${p.items.map((i) => `<li>${i}</li>`).join("")}</ul>
-      <a class="btn${p.top ? "" : " alt"}" href="#preturi" aria-disabled="true" title="Se activează după aprobarea Shopify">${p.cta}</a></div>`).join("");
+      ${p.href ? `<a class="btn${p.top ? "" : " alt"}" href="${p.href}">${p.cta}</a>` : `<a class="btn${p.top ? "" : " alt"}" href="#preturi" aria-disabled="true" title="În curând">${p.cta}</a>`}</div>`).join("");
     document.getElementById("m").classList.toggle("on", !yearly);
     document.getElementById("y").classList.toggle("on", yearly);
   };
