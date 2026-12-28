@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopigami: pagina de prezentare (ciornă)</title>
+<meta name="claude:search" content="Ciorna paginii de prezentare pentru Shopigami, o aplicație Shopify care face un magazin și reclame dintr-un produs AliExpress, cu același mesaj pe pagină și în reclamă. Are pașii, cele trei promisiuni, prețurile Gratuit, Start și Pro, ce nu face aplicația și întrebări frecvente. Fond alb, butoane verde închis și o imagine cu o foaie care se împăturește într-un magazin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f12);--ink:light-dark(#0A0A0A,#eef0f4);--mute:light-dark(#6B6B6B,#a9afbd);--line:light-dark(#E2E2E6,#2a2d35);--hot:#0E3B2E;--hot-ink:#B6F09C;--panel:light-dark(#F5F5F7,#171920);--ok:light-dark(#127a43,#6fdc9d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,58px);font-weight:800}h2{font-size:clamp(28px,4vw,42px);font-weight:800;margin-bottom:14px}h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px}a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.draft{background:var(--panel);border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);text-align:center;padding:6px 12px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.logo{font:800 22px "Plus Jakarta Sans",sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo{color:var(--hot);letter-spacing:-.5px}.logo svg{flex:none}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap;font-size:15px}nav ul a{text-decoration:none;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 26px;border-radius:14px;font-weight:700;text-decoration:none;border:2px solid var(--hot);background:var(--hot);color:var(--hot-ink)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.hero{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:56px}
+.hero p.lead{font-size:20px;max-width:34ch;margin:18px 0 24px}
+
+.hero small{display:block;margin-top:10px;font-size:14px;color:var(--mute)}
+.scene{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.phone{background:#fff;color:#1d1416;border-radius:28px;border:8px solid #0A0A0A;padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.phone .img{aspect-ratio:1;border-radius:14px;background:#E4F5D6}
+.phone b{display:block;font:800 18px/1.1 "Plus Jakarta Sans",sans-serif;margin:10px 0 4px}
+.phone .price{font-weight:700}.phone .chips{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.phone .chips span{border:1px solid #ddd;border-radius:99px;padding:3px 9px;font-size:12px}.phone .chips span.on{border:2px solid #1d1416}
+.phone .buy{background:#1d1416;color:#fff;text-align:center;border-radius:99px;padding:8px;font-size:14px;font-weight:600}
+.ad{aspect-ratio:9/16;border-radius:20px;padding:16px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;background:#0E3B2E;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.ad b{font:800 22px/1.05 "Plus Jakarta Sans",sans-serif}.ad span{align-self:start;background:#B6F09C;color:#0E3B2E;border-radius:99px;padding:6px 12px;font-weight:600;font-size:13px}
+mark{background:#B6F09C;color:#0E3B2E;padding:0 3px;border-radius:3px}
+.tag{position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:12px;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.cap{grid-column:1/-1;font-size:12px;text-align:center;opacity:.8;margin:0}
+section{padding:64px 0}section.alt{background:var(--panel)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.three div{border-top:4px solid var(--hot);padding-top:14px}
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--hot);color:var(--hot-ink);font-weight:800;margin-bottom:10px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.vt{width:100%;border-collapse:collapse;font-size:15px;background:var(--bg);border-radius:12px;overflow:hidden}
+.vt td,.vt th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start}.vt td.n{text-align:end}.vt .ok{color:var(--ok);font-weight:600}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.plan{border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.plan.top{border:3px solid var(--hot)}
+.plan .p{font:800 44px/1 "Plus Jakarta Sans",sans-serif}.plan .p small{font:500 15px Inter,sans-serif;color:var(--mute)}
+.plan ul{margin:0;padding-inline-start:18px}.plan .btn{margin-top:auto}
+.toggle{display:inline-flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}.toggle button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border:0;background:transparent;color:var(--ink);cursor:pointer}.toggle button.on{background:var(--ink);color:var(--bg)}
+.extras{margin-top:16px;color:var(--mute);font-size:15px}
+.no{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;list-style:none;padding:0;margin:16px 0 0}
+.no li{padding-inline-start:28px;position:relative}.no li::before{content:"×";position:absolute;inset-inline-start:0;top:-2px;font:800 22px "Plus Jakarta Sans",sans-serif;color:var(--hot)}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:600;font-size:18px;min-height:32px}details p{margin:10px 0 0;color:var(--mute)}
+.final{background:var(--hot);color:#FFFFFF;text-align:center}.final .btn{background:#B6F09C;border-color:#B6F09C;color:#0E3B2E}
+.fold{padding:48px 0}.fold figure{margin:0;display:grid;gap:12px}.fold img{width:100%;height:auto;border-radius:20px;border:1px solid var(--line);display:block}.fold figcaption{text-align:center;font:800 clamp(22px,3vw,32px)/1.2 "Plus Jakarta Sans",sans-serif;color:var(--hot)}
+footer{padding:28px 0;font-size:14px;color:var(--mute)}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+@media(max-width:900px){.hero .wrap,.split{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.plans,.three{grid-template-columns:1fr}}
+@media(max-width:560px){.steps,.no{grid-template-columns:1fr}nav ul{display:none}.scene{gap:10px}.ad b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p class="draft">Ciornă de pagină pentru aprobare. Butoanele de instalare se activează după aprobarea în Shopify App Store.</p>
+<header class="wrap"><nav aria-label="Principal">
+  <a class="logo" href="#"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect x="10" y="10" width="44" height="44" rx="12" fill="none" stroke="#0E3B2E" stroke-width="4.5"/><polygon points="36,10 54,28 36,28" fill="#B6F09C" stroke="#0E3B2E" stroke-width="4.5" stroke-linejoin="round"/></svg>shopigami</a>
+  <ul><li><a href="#cum">Cum merge</a></li><li><a href="#preturi">Prețuri</a></li><li><a href="#intrebari">Întrebări</a></li></ul>
+  <a class="btn alt" href="#preturi">Vezi prețurile</a>
+</nav></header>
+
+<main>
+<section class="hero" aria-labelledby="h1"><div class="wrap">
+  <div>
+    <h1 id="h1">Același mesaj în reclamă și pe pagină. Din linkul produsului.</h1>
+    <p class="lead">Pui linkul AliExpress, alegi cui vinzi, iar Shopigami face magazinul și reclamele din același unghi de vânzare. Vezi exact ce se publică, înainte să publici.</p>
+    <a class="btn" href="#preturi">Încearcă gratuit</a> <a class="btn alt" href="#cum">Vezi cum merge</a>
+    <small>Fără card. Planul Gratuit face un magazin complet și un set de reclame, doar fără publicare.</small>
+  </div>
+  <div class="scene" role="img" aria-label="Ilustrație: același titlu pe pagina de produs dintr-un telefon și pe o reclamă verticală">
+    <span class="tag">Același unghi, în ambele locuri</span>
+    <div class="phone"><div class="img"></div><b><mark>Golden hour la 2 noaptea.</mark></b><span class="price">17,99 $</span><div class="chips"><span class="on">Roșu apus</span><span>Curcubeu</span><span>Galben</span></div><div class="buy">Cumpără acum</div></div>
+    <div class="ad"><b><mark>Golden hour la 2 noaptea.</mark></b><span>Cumpără acum</span></div>
+    <p class="cap">Ilustrație cu un produs de exemplu.</p>
+  </div>
+</div></section>
+
+<section class="fold" aria-label="Ideea Shopigami"><div class="wrap"><figure><img src="images/fold-to-store.jpg" width="1470" height="812" alt="O foaie verde care se împăturește pas cu pas într-un magazin mic de hârtie"><figcaption>Fold one link into a store. Un link, împăturit într-un magazin.</figcaption></figure></div></section>
+
+<section aria-labelledby="h-prom"><div class="wrap">
+  <h2 id="h-prom">Trei lucruri pe care le promitem</h2>
+  <div class="three">
+    <div><h3>Un singur preț, prin Shopify</h3><p>Plătești pe factura magazinului tău. Fără abonament separat pe site și fără procent din vânzări.</p></div>
+    <div><h3>Ciornă întâi</h3><p>Produsul pleacă în Shopify ca ciornă, iar paginile ca nepublicate. Tema și pagina ta de acasă rămân neatinse.</p></div>
+    <div><h3>Pleci când vrei, fără urme</h3><p>La dezinstalare dispare doar designul nostru. Produsul, textele, paginile și meniul rămân ale tale.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="cum" aria-labelledby="h-cum"><div class="wrap">
+  <h2 id="h-cum">Cum merge</h2>
+  <ol class="steps">
+    <li><h3>Lipești linkul</h3><p>Luăm titlul, pozele, prețul și toate variantele prin API-ul oficial AliExpress. Sau introduci produsul de mână. Vezi pe loc cât îți rămâne dintr-o vânzare, după livrare și taxe.</p></li>
+    <li><h3>Alegi unghiul</h3><p>Primești 3 unghiuri: cui vinzi, ce problemă rezolvi, ce promiți. Alegi unul, în română sau engleză.</p></li>
+    <li><h3>Editezi magazinul</h3><p>Acasă, produs, întrebări, contact și ciorne de politici. Îl vezi pe telefon și pe calculator, exact cum se publică.</p></li>
+    <li><h3>Iei reclamele</h3><p>5 hook-uri, 3 texte, 3 titluri și 5 imagini în 1:1, 4:5 și 9:16, pentru Meta și TikTok, plus un plan de test.</p></li>
+  </ol>
+</div></section>
+
+<section aria-labelledby="h-var"><div class="wrap split">
+  <div>
+    <h2 id="h-var">Ce vezi e ce se publică</h2>
+    <p>Înainte de orice, vezi fiecare variantă cu costul, prețul, profitul și stocul ei. Alegi țara de livrare, oprești ce nu vrei și repari ce e greșit.</p>
+    <p>La publicare, verificăm că titlul, variantele, prețurile și pozele din Shopify sunt exact cele din previzualizare.</p>
+  </div>
+  <table class="vt" aria-label="Exemplu de verificare a variantelor">
+    <thead><tr><th>Variantă</th><th class="n">Cost</th><th class="n">Preț</th><th class="n">Stoc</th></tr></thead>
+    <tbody>
+      <tr><td>Roșu apus / EU</td><td class="n">6,80 $</td><td class="n">17,99 $</td><td class="n">104</td></tr>
+      <tr><td>Curcubeu / EU</td><td class="n">6,80 $</td><td class="n">17,99 $</td><td class="n">106</td></tr>
+      <tr><td>Galben / US</td><td class="n">6,80 $</td><td class="n">17,99 $</td><td class="n">0</td></tr>
+      <tr><td colspan="4" class="ok">Variantele fără stoc le oprim noi și îți spunem de ce.</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="alt" id="preturi" aria-labelledby="h-pret"><div class="wrap">
+  <h2 id="h-pret">Prețuri</h2>
+  <div class="toggle" role="group" aria-label="Perioada de plată"><button type="button" id="m" class="on">Lunar</button><button type="button" id="y">Anual: 2 luni gratuite</button></div>
+  <div class="plans" id="plans"></div>
+  <p class="extras">Pachete extra, o singură dată: 50 de imagini pentru 9 $, un produs nou pentru 3 $. Un set complet de reclame folosește 15 imagini (5 imagini × 3 formate). Prețurile sunt în dolari și se plătesc prin Shopify.</p>
+</div></section>
+
+<section aria-labelledby="h-no"><div class="wrap">
+  <h2 id="h-no">Ce nu facem</h2>
+  <ul class="no">
+    <li>Nu scriem recenzii, cifre de vânzări sau stocuri inventate.</li>
+    <li>Nu promitem câștiguri. Un magazin bun te ajută să testezi, nu vinde singur.</li>
+    <li>Nu publicăm produse interzise și te avertizăm la mărcile care pot fi contrafăcute.</li>
+    <li>Nu schimbăm tema sau pagina ta de acasă fără tine.</li>
+  </ul>
+</div></section>
+
+<section class="alt" id="intrebari" aria-labelledby="h-faq"><div class="wrap" style="max-width:820px">
+  <h2 id="h-faq">Întrebări frecvente</h2>
+  <details><summary>De unde pot importa produse?</summary><p>Din AliExpress, prin API-ul oficial pentru dropshipping. Dacă produsul e de la alt furnizor, îl introduci de mână sau lipești un tabel din Excel.</p></details>
+  <details><summary>Imaginile AI schimbă produsul?</summary><p>Cerem modelului de imagini să păstreze produsul exact ca în poza reală și punem noi textul peste imagine, ca să nu apară litere stricate. Verifici fiecare imagine înainte s-o folosești.</p></details>
+  <details><summary>Ce se întâmplă dacă anulez?</summary><p>Abonamentul se oprește din Shopify. Produsul, textele, paginile și meniul rămân în magazinul tău; dispare doar designul aplicației.</p></details>
+  <details><summary>Politicile magazinului sunt gata de folosit?</summary><p>Sunt ciorne, nu sfat juridic. Completezi datele firmei și regulile tale și le pui în magazin doar după ce le citești.</p></details>
+  <details><summary>Am nevoie de card ca să încerc?</summary><p>Nu. Planul Gratuit nu cere card și nu se transformă singur în plan plătit.</p></details>
+</div></section>
+
+<section class="final" aria-labelledby="h-fin"><div class="wrap">
+  <h2 id="h-fin">Fă primul magazin din linkul tău</h2>
+  <p>Gratuit, fără card. Publici când ești gata.</p>
+  <a class="btn" href="#preturi">Încearcă gratuit</a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© Shopigami</span><span>Politica de confidențialitate · Termeni · Contact: se completează înainte de lansare</span></div></footer>
+
+<script>
+{
+  const plans = [
+    { name: "Gratuit", m: 0, y: 0, items: ["1 produs, cu magazinul complet", "1 set complet de reclame (15 imagini)", "Previzualizare pe telefon și calculator", "Fără publicare în Shopify"], cta: "Începe gratuit" },
+    { name: "Start", m: 29, y: 290, items: ["3 produse noi pe lună", "75 de imagini pe lună (5 seturi de reclame)", "Publicare în Shopify, ca ciornă", "Textele în română și engleză"], cta: "Alege Start", top: true },
+    { name: "Pro", m: 59, y: 590, items: ["15 produse noi pe lună", "240 de imagini pe lună (16 seturi de reclame)", "Până la 3 magazine", "Tot ce are Start"], cta: "Alege Pro" },
+  ];
+  let yearly = false;
+  const el = document.getElementById("plans");
+  const draw = () => {
+    el.innerHTML = plans.map((p) => `<div class="plan${p.top ? " top" : ""}"><h3>${p.name}</h3>
+      <div class="p">${yearly ? p.y : p.m} $ <small>${p.m === 0 ? "pentru totdeauna" : yearly ? "pe an" : "pe lună"}</small></div>
+      <ul>${p.items.map((i) => `<li>${i}</li>`).join("")}</ul>
+      <a class="btn${p.top ? "" : " alt"}" href="#preturi" aria-disabled="true" title="Se activează după aprobarea Shopify">${p.cta}</a></div>`).join("");
+    document.getElementById("m").classList.toggle("on", !yearly);
+    document.getElementById("y").classList.toggle("on", yearly);
+  };
+  document.getElementById("m").onclick = () => { yearly = false; draw(); };
+  document.getElementById("y").onclick = () => { yearly = true; draw(); };
+  draw();
+}
+</script>
+</body>
+</html>
