@@ -19,7 +19,7 @@ header div,main{max-width:1240px;margin:0 auto}
 header h1{font-size:clamp(28px,5vw,44px)}
 header p{margin:6px 0 0;color:var(--mute);max-width:70ch}
 main{padding:20px 16px 60px;display:grid;gap:20px}
-section{background:var(--zone);border:1px solid var(--line);border-radius:12px;padding:16px}
+section{scroll-margin-top:80px;background:var(--zone);border:1px solid var(--line);border-radius:12px;padding:16px}
 section h2{font-size:22px;margin-bottom:10px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 button{font:inherit;min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--blue);background:var(--bg);color:var(--blue-ink);cursor:pointer;font-weight:500}
@@ -126,15 +126,56 @@ mark.fill{background:light-dark(#fff1b8,#4a3b00);color:inherit;padding:0 3px;bor
 pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;max-height:360px}
 pre,.scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.topbar{position:sticky;top:0;z-index:20;padding:10px 16px}
+.topbar>div{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar .brand{font:800 20px "Plus Jakarta Sans",sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.store-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;color:var(--mute);margin-inline-start:auto}
+.store-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.btn-new{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:12px;background:var(--blue);color:#B6F09C;font-weight:600;text-decoration:none}
+.btn-new:focus-visible,.side a:focus-visible,.topbar .brand:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px}
+.side{position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:4px;padding:20px 0 20px 16px}
+.side a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:500}
+.side a:hover{background:var(--zone)}.side a.on{background:var(--zone);color:var(--blue-ink);font-weight:700}
+.layout main{max-width:none;margin:0}
+.signup{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
+.signup[hidden]{display:none}
+.signup-card{width:min(100%,420px);display:grid;gap:4px}
+.signup-card h1{font-size:30px;margin:18px 0 4px}.signup-card p{margin:0 0 8px;color:var(--mute)}
+.signup-card .brand.big{display:flex;align-items:center;gap:8px;font:800 22px "Plus Jakarta Sans",sans-serif;color:var(--blue-ink)}
+.signup-card button{margin-top:6px;min-height:52px;font-weight:700}
+.su-err{color:var(--err)!important;font-size:14px;min-height:0;margin:4px 0 0!important}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static;flex-direction:row;overflow-x:auto;padding:10px 16px 0;gap:6px}.side a{white-space:nowrap;border:1px solid var(--line)}.store-pill{display:none}.topbar .btn-new{margin-inline-start:auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header><div>
-  <h1 class="brand"><svg viewBox="0 0 64 64" width="52" height="52" role="img" aria-label="Shopigami logo"><rect x="10" y="10" width="44" height="44" rx="12" fill="none" stroke="currentColor" stroke-width="4.5"/><polygon points="36,10 54,28 36,28" fill="#B6F09C" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/></svg>shopigami</h1>
-  <p><b>Un link, împăturit într-un magazin.</b> Lipești linkul produsului și primești magazinul, textele și reclamele, gata de trimis în Shopify.</p>
+<header class="topbar"><div>
+  <a class="brand" href="../" aria-label="Shopigami, pagina principală"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect x="10" y="10" width="44" height="44" rx="12" fill="none" stroke="currentColor" stroke-width="4.5"/><polygon points="36,10 54,28 36,28" fill="#B6F09C" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/></svg><span>shopigami</span></a>
+  <span class="store-pill" title="Magazinul conectat"><span class="dot" aria-hidden="true"></span><span id="store-name">briza-shop</span></span>
+  <a class="btn-new" href="#new-sec">+ Produs nou</a>
 </div></header>
-<main>
+<div id="signup" class="signup" hidden>
+  <form id="signup-form" class="signup-card" novalidate>
+    <span class="brand big"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect x="10" y="10" width="44" height="44" rx="12" fill="none" stroke="currentColor" stroke-width="4.5"/><polygon points="36,10 54,28 36,28" fill="#B6F09C" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/></svg><span>shopigami</span></span>
+    <h1>Fă-ți gratuit primul magazin</h1>
+    <p>Lasă-ne emailul și intri direct în aplicație. Fără card și fără parolă.</p>
+    <label for="su-email">Emailul tău</label>
+    <input id="su-email" type="email" autocomplete="email" required placeholder="nume@exemplu.com">
+    <p class="su-err" id="su-err" role="alert"></p>
+    <button class="primary" type="submit" id="su-go">Continuă</button>
+    <p class="note">Folosim emailul doar ca să te anunțăm când poți trimite magazinul în Shopify. Te poți dezabona oricând.</p>
+  </form>
+</div>
+<div class="layout">
+<nav class="side" aria-label="Meniul aplicației">
+  <a href="#top-app" data-go="top-app">Acasă</a>
+  <a href="#mine-sec" data-go="mine-sec">Produsele mele</a>
+  <a href="#new-sec" data-go="new-sec">Produs nou</a>
+  <a href="#ads-sec" data-go="ads-sec">Reclame</a>
+  <a href="#account-sec" data-go="account-sec">Cont și plan</a>
+</nav>
+<main id="top-app">
 
   <div class="row" style="justify-content:flex-end;align-items:center"><label style="display:flex;gap:8px;align-items:center;margin:0;flex:0 0 auto;font-weight:500"><input type="checkbox" id="tips-off"> Ascunde toate sfaturile</label></div>
   <section id="mine-sec">
@@ -146,7 +187,7 @@ pre,.scroll{overflow-x:auto}
     <h2>Contul tău</h2>
     <div id="account"></div>
   </section>
-  <section>
+  <section id="new-sec">
     <h2>1. De unde vine produsul</h2>
     <div class="tabs">
       <button id="tab-ae" type="button">Link AliExpress</button>
@@ -309,6 +350,7 @@ Mărime: S, M, L, XL</textarea>
   </section>
 
 </main>
+</div>
 <script>
 {
 const SAMPLE = {
@@ -4919,6 +4961,38 @@ const start = (data) => {
 };
 window.claude?.hot?.snapshot?.(() => state);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+
+// ---- înscriere cu email și meniul din stânga ----
+// Formularul se activează doar când SIGNUP_FORM are adresa formularului (Google Forms al proprietarului).
+const SIGNUP_FORM = { action: "", emailField: "" };
+{
+  const gate = $("signup");
+  let ok = false; try { ok = localStorage.getItem("shopigami-signup") === "1"; } catch { /* fără salvare */ }
+  if (SIGNUP_FORM.action && !ok) { gate.hidden = false; $("su-email").focus(); }
+  $("signup-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("su-email").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $("su-err").textContent = "Scrie un email bun, de forma nume@exemplu.com."; $("su-email").focus(); return; }
+    $("su-err").textContent = ""; $("su-go").disabled = true; $("su-go").textContent = "Se trimite…";
+    try {
+      const body = new FormData(); body.append(SIGNUP_FORM.emailField, email);
+      await fetch(SIGNUP_FORM.action, { method: "POST", mode: "no-cors", body });
+      try { localStorage.setItem("shopigami-signup", "1"); } catch { /* fără salvare */ }
+      gate.hidden = true; window.scrollTo(0, 0);
+    } catch {
+      $("su-err").textContent = "N-am putut trimite emailul. Verifică internetul și încearcă din nou.";
+    } finally { $("su-go").disabled = false; $("su-go").textContent = "Continuă"; }
+  });
+  const links = [...document.querySelectorAll(".side a")];
+  const mark = (id) => links.forEach((a) => a.classList.toggle("on", a.dataset.go === id));
+  for (const a of links) a.addEventListener("click", (e) => {
+    let id = a.dataset.go;
+    if (id === "ads-sec" && $("ads-sec").hidden) id = "new-sec";
+    e.preventDefault(); mark(a.dataset.go);
+    if (id === "top-app") window.scrollTo({ top: 0, behavior: "smooth" }); else $(id).scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  mark("top-app");
+}
 }
 </script>
 </body>
